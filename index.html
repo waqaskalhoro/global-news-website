@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>گلوبل نیوز | Global News</title>
+<meta name="description" content="گلوبل نیوز — اردو خبریں، تازہ خبر، پاکستان، دنیا، کھیل اور موسم">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <span id="today">گلوبل نیوز</span>
+    <span class="live"><span class="dot"></span> لائیو اپڈیٹس</span>
+  </div>
+</header>
+
+<header class="masthead">
+  <div class="wrap mast-in">
+    <a class="logo" href="#">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="#0b3d91"/><path d="M4 32h56M32 4c10 8 10 48 0 56M32 4c-10 8-10 48 0 56" stroke="#fff" stroke-width="2.5" fill="none"/><path d="M8 18h48M8 46h48" stroke="#e63946" stroke-width="3"/></svg>
+      <span><strong>گلوبل نیوز</strong><small>GLOBAL NEWS • بریکنگ نیوز • لائیو اپڈیٹس</small></span>
+    </a>
+    <div class="search"><input id="q" type="search" placeholder="خبر تلاش کریں…" aria-label="خبر تلاش کریں"></div>
+  </div>
+  <nav class="nav"><div class="wrap nav-in">
+    <a class="active" href="#taza">تازہ خبر</a><a href="#pakistan">پاکستان</a><a href="#dunya">دنیا</a><a href="#khel">کھیل</a><a href="#mausam">موسم</a>
+  </div></nav>
+</header>
+
+<div class="ticker"><div class="wrap ticker-in">
+  <b>بریکنگ نیوز</b>
+  <div class="ticker-track"><span>یہ نمونہ ویب سائٹ ہے — یہاں آپ کی تازہ ترین سرخیاں چلیں گی &nbsp;•&nbsp; گلوبل نیوز میں خوش آمدید &nbsp;•&nbsp; ہر خبر، ہر لمحہ، اردو میں</span></div>
+</div></div>
+
+<main class="wrap">
+  <section class="hero" id="taza">
+    <article class="hero-main">
+      <span class="tag red">بریکنگ نیوز</span>
+      <h1>گلوبل نیوز میں خوش آمدید</h1>
+      <p>یہ آپ کی اردو نیوز ویب سائٹ کا پہلا نمونہ ہے۔ یہاں دن کی سب سے بڑی خبر کی سرخی اور تفصیل آئے گی۔ اصل خبریں شائع کرنے سے پہلے مستند ذرائع سے تصدیق ضرور کریں۔</p>
+      <a class="btn" href="#cards">مزید پڑھیں</a>
+    </article>
+    <aside class="hero-side">
+      <h2>اہم سرخیاں</h2>
+      <ul>
+        <li><span>تازہ خبر</span> یہاں تازہ خبر کی سرخی آئے گی</li>
+        <li><span>پاکستان</span> یہاں ملکی خبر کی سرخی آئے گی</li>
+        <li><span>دنیا</span> یہاں عالمی خبر کی سرخی آئے گی</li>
+        <li><span>کھیل</span> یہاں کھیل کی خبر کی سرخی آئے گی</li>
+        <li><span>موسم</span> یہاں موسم کی صورتحال آئے گی</li>
+      </ul>
+    </aside>
+  </section>
+
+  <section id="cards">
+    <div class="sec-head"><h2>تازہ ترین خبریں</h2><span>نمونہ مواد</span></div>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty" hidden>کوئی خبر نہیں ملی۔</p>
+  </section>
+
+  <section class="cats">
+    <a href="#pakistan" id="pakistan">🇵🇰<b>پاکستان</b><small>ملکی خبریں</small></a>
+    <a href="#dunya" id="dunya">🌍<b>دنیا</b><small>عالمی خبریں</small></a>
+    <a href="#khel" id="khel">🏏<b>کھیل</b><small>کرکٹ اور مزید</small></a>
+    <a href="#mausam" id="mausam">🌦️<b>موسم</b><small>روزانہ اپڈیٹ</small></a>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><strong>گلوبل نیوز</strong><p>اردو میں تازہ خبریں — ہر خبر، ہر لمحہ۔</p></div>
+    <nav><a href="#taza">تازہ خبر</a><a href="#pakistan">پاکستان</a><a href="#dunya">دنیا</a><a href="#khel">کھیل</a><a href="#mausam">موسم</a></nav>
+    <small>© <span id="year"></span> گلوبل نیوز — یہ نمونہ صفحہ ہے، اصل خبریں تصدیق کے بعد شائع کریں۔</small>
+  </div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
