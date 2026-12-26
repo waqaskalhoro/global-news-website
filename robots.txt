@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://waqaskalhoro.github.io/global-news-website/sitemap.xml
