@@ -34,3 +34,5 @@ background:linear-gradient(180deg,rgba(7,31,77,.15),rgba(7,31,77,.92)),radial-gr
 footer{background:#071f4d;color:#dbe7ff;margin-top:20px}.foot{padding-top:28px;padding-bottom:28px;display:grid;gap:12px}
 .foot nav{display:flex;gap:18px;flex-wrap:wrap}.empty{text-align:center;color:#555}
 @media(max-width:760px){.hero{grid-template-columns:1fr}.logo strong{font-size:30px}.hero-main h1{font-size:32px}.search input{min-width:180px}}
+
+.card .source{color:#111;font-size:13px;margin-top:8px;border-top:1px solid #e6ebf5;padding-top:6px}
