@@ -95,8 +95,11 @@ def related(a, prefix="../"):
 
 # ---------- homepage ----------
 headlines = "\n".join(
-    f'<li><a href="news/{a["slug"]}.html"><span>{e(a["cat"])}</span>{e(a["title"])}</a></li>'
-    for a in OTHERS[:5])
+    f'<a class="side-story" href="news/{a["slug"]}.html"><img src="{e(a["image"])}" alt="{e(a["title"])}" loading="lazy"><span class="tag">{e(a["cat"])}</span><h3>{e(a["title"])}</h3></a>'
+    for a in OTHERS[:4])
+most_read = "\n".join(
+    f'<li><a href="news/{a["slug"]}.html"><b>{i}</b><img src="{e(a["image"])}" alt="" loading="lazy"><span>{e(a["title"])}</span></a></li>'
+    for i, a in enumerate(ARTICLES[:5], 1))
 sections = ""
 for slug, name in CATS[1:]:
     arts = [a for a in ARTICLES if a["catSlug"] == slug]
@@ -121,11 +124,19 @@ index += f"""<main class="wrap">
 <p>{e(HERO['excerpt'])}</p>
 <p><small>ماخذ: {e(HERO['source'])} — {e(HERO['date'])}</small></p>
 <a class="btn" href="news/{HERO['slug']}.html">مکمل خبر پڑھیں ←</a></div></article>
-<aside class="hero-side"><h2>اہم سرخیاں</h2><ul>{headlines}</ul></aside>
+<aside class="hero-side-grid">{headlines}</aside>
 </section>
+<div class="layout-main">
+<div class="layout-content">
 <section id="cards"><div class="sec-head"><h2>تازہ ترین خبریں</h2><span>اپڈیٹ: {e(UPDATED)}</span></div>
 <div class="grid">{''.join(card(a) for a in OTHERS)}</div>
 <p class="empty" id="empty" hidden>کوئی خبر نہیں ملی۔</p></section>
+</div>
+<aside class="sidebar">
+<div class="side-box"><h2>سب سے زیادہ پڑھی جانے والی</h2><ol class="most-read">{most_read}</ol></div>
+<div class="side-box promo"><h2>گلوبل نیوز</h2><p>پاکستان، دنیا، کھیل اور موسم کی تازہ ترین اردو خبریں، ہر روز مستند ذرائع سے۔</p><a class="btn" href="about.html">ہمارے بارے میں</a></div>
+</aside>
+</div>
 {sections}
 <section class="cats">{cats_tiles}</section>
 </main>""" + footer()
