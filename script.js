@@ -36,4 +36,21 @@
       }
     });
   }
+  // Live strip: weather, dollar, prayer (free public APIs, client-side)
+  function setText(id, txt){ var el=document.getElementById(id); if(el) el.textContent=txt; }
+  if (document.getElementById("liveWeather")) {
+    fetch("https://wttr.in/Karachi?format=j1").then(function(r){return r.json();}).then(function(d){
+      var c=d.current_condition[0];
+      setText("liveWeather", c.temp_C + "°C، نمی " + c.humidity + "٪");
+    }).catch(function(){ setText("liveWeather","دستیاب نہیں"); });
+    fetch("https://open.er-api.com/v6/latest/USD").then(function(r){return r.json();}).then(function(d){
+      setText("liveDollar", "1 ڈالر = " + d.rates.PKR.toFixed(2) + " روپے");
+    }).catch(function(){ setText("liveDollar","دستیاب نہیں"); });
+    fetch("https://api.aladhan.com/v1/timingsByCity?city=Karachi&country=Pakistan&method=1").then(function(r){return r.json();}).then(function(d){
+      var t=d.data.timings, names={Fajr:"فجر",Dhuhr:"ظہر",Asr:"عصر",Maghrib:"مغرب",Isha:"عشاء"};
+      var now=new Date(), cur=now.getHours()*60+now.getMinutes(), next=null;
+      Object.keys(names).forEach(function(k){ var p=t[k].split(":"), m=+p[0]*60+ +p[1]; if(!next && m>cur) next=names[k]+" "+t[k]; });
+      setText("livePrayer", next || ("فجر "+t.Fajr));
+    }).catch(function(){ setText("livePrayer","دستیاب نہیں"); });
+  }
 })();

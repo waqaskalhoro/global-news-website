@@ -131,6 +131,12 @@ index = head("گلوبل نیوز | Global News — اردو میں تازہ خ�
              "گلوبل نیوز — اردو میں تازہ خبریں: پاکستان، دنیا، کھیل اور موسم کی اہم سرخیاں مستند ذرائع سے، ہر خبر کے ساتھ ماخذ درج۔",
              canonical=BASE + "/", og_image=og_img(HERO))
 index += header(active="taza") + ticker()
+index += """<div class="wrap"><section class="live-strip" aria-label="لائیو معلومات">
+<div><span>🌦️ کراچی موسم</span><b id="liveWeather">لوڈ ہو رہا ہے…</b></div>
+<div><span>💵 ڈالر</span><b id="liveDollar">لوڈ ہو رہا ہے…</b></div>
+<div><span>🕌 اگلی نماز (کراچی)</span><b id="livePrayer">لوڈ ہو رہا ہے…</b></div>
+<div><span>🏏 کرکٹ</span><b><a href="category/khel.html">کھیل کی تازہ خبریں ←</a></b></div>
+</section></div>"""
 index += f"""<main class="wrap">
 <section class="hero" id="taza">
 <article class="hero-main">
