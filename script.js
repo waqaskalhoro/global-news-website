@@ -47,7 +47,13 @@
         show(); setInterval(show,3000);
       }).catch(function(){ setText("liveWeather","دستیاب نہیں"); });
     fetch("https://open.er-api.com/v6/latest/USD").then(function(r){return r.json();}).then(function(d){
-      setText("liveDollar", "1 ڈالر = " + d.rates.PKR.toFixed(2) + " روپے");
+      var pkr=d.rates.PKR, rates=[["💵 ڈالر","1 ڈالر = "+pkr.toFixed(2)+" روپے"],["⛽ پیٹرول","پیٹرول 306، ڈیزل 313 روپے فی لیٹر"]];
+      fetch("https://api.gold-api.com/price/XAU").then(function(r){return r.json();}).then(function(g){
+        var tola=g.price*pkr/31.1035*11.6638;
+        rates.splice(1,0,["🥇 سونا","فی تولہ تقریباً "+Math.round(tola).toLocaleString("en-US")+" روپے"]);
+      }).catch(function(){});
+      var ri=0; function showRate(){ setText("liveRateLabel",rates[ri][0]); setText("liveDollar",rates[ri][1]); ri=(ri+1)%rates.length; }
+      showRate(); setInterval(showRate,3000);
     }).catch(function(){ setText("liveDollar","دستیاب نہیں"); });
     fetch("https://api.aladhan.com/v1/timingsByCity?city=Karachi&country=Pakistan&method=1").then(function(r){return r.json();}).then(function(d){
       var t=d.data.timings, names={Fajr:"فجر",Dhuhr:"ظہر",Asr:"عصر",Maghrib:"مغرب",Isha:"عشاء"};

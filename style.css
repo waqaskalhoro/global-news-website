@@ -162,3 +162,5 @@ body{line-height:1.95}
 h1,h2,h3,.logo strong{font-family:"Gulzar","Noto Nastaliq Urdu",serif;line-height:1.8}
 
 html[lang="ar"] h1,html[lang="ar"] h2,html[lang="ar"] h3,html[lang="ar"] .logo strong,html[lang="sd"] h1,html[lang="sd"] h2,html[lang="sd"] h3,html[lang="sd"] .logo strong{font-family:"Noto Naskh Arabic",serif!important;line-height:1.6}
+
+.social-links a{color:#fff;background:#1877f2;border-radius:20px;padding:1px 12px;margin-inline-end:6px;font-size:13px;font-weight:700}.social-links a:last-child{background:#25d366}

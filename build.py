@@ -21,10 +21,10 @@ import json, html, os, urllib.parse
 ROOT = os.path.dirname(os.path.abspath(__file__))
 BASE = "https://waqaskalhoro.github.io/global-news-website"
 CATS = [("taza", "تازہ خبر"), ("pakistan", "پاکستان"), ("dunya", "دنیا"),
-        ("khel", "کھیل"), ("mausam", "موسم"), ("ai", "مصنوعی ذہانت")]
-CAT_ICON = {"pakistan": "🇵🇰", "dunya": "🌍", "khel": "🏏", "mausam": "🌦️", "ai": "🤖"}
+        ("khel", "کھیل"), ("mausam", "موسم"), ("ai", "مصنوعی ذہانت"), ("rozgar", "روزگار")]
+CAT_ICON = {"pakistan": "🇵🇰", "dunya": "🌍", "khel": "🏏", "mausam": "🌦️", "ai": "🤖", "rozgar": "💼"}
 CAT_SUB = {"pakistan": "ملکی خبریں", "dunya": "عالمی خبریں",
-           "khel": "کرکٹ اور مزید", "mausam": "روزانہ اپڈیٹ", "ai": "اے آئی اور ٹیکنالوجی"}
+           "khel": "کرکٹ اور مزید", "mausam": "روزانہ اپڈیٹ", "ai": "اے آئی اور ٹیکنالوجی", "rozgar": "نوکریاں اور داخلے"}
 
 with open(os.path.join(ROOT, "news.json"), encoding="utf-8") as f:
     DATA = json.load(f)
@@ -52,7 +52,7 @@ def header(prefix="", active=""):
     return f"""<header class="topbar"><div class="wrap topbar-in">
 <span id="today">گلوبل نیوز</span>
 <span class="live"><span class="dot"></span>لائیو اپڈیٹس</span>
-<span class="lang-switch" aria-label="زبان منتخب کریں"><button data-lang="ur">اردو</button><button data-lang="en">English</button><button data-lang="sd">سنڌي</button><button data-lang="ar">العربية</button></span>
+<span class="social-links"><a href="https://www.facebook.com/GlobalNewsUpdates24/" target="_blank" rel="noopener">f فیس بک</a><a href="https://wa.me/?text=https://waqaskalhoro.github.io/global-news-website/" target="_blank" rel="noopener">واٹس ایپ</a></span><span class="lang-switch" aria-label="زبان منتخب کریں"><button data-lang="ur">اردو</button><button data-lang="en">English</button><button data-lang="sd">سنڌي</button><button data-lang="ar">العربية</button></span>
 <div id="google_translate_element" hidden></div></div></header>
 <header class="masthead"><div class="wrap mast-in">
 <a class="logo" href="{prefix}index.html">
@@ -77,7 +77,7 @@ def footer(prefix=""):
 <nav><a href="{prefix}about.html">ہمارے بارے میں</a><a href="{prefix}contact.html">رابطہ کریں</a><a href="{prefix}privacy.html">پرائیویسی پالیسی</a><a href="{prefix}terms.html">شرائط و ضوابط</a></nav>
 <small>© <span id="year"></span> گلوبل نیوز — خبریں مستند ذرائع سے، ہر خبر کے ساتھ ماخذ درج ہے۔ آخری اپڈیٹ: {e(UPDATED)}</small>
 </div></footer>
-<script src="{prefix}script.js?v=1798659862"></script></body></html>"""
+<script src="{prefix}script.js?v=1798660029"></script></body></html>"""
 
 def head(title, desc, prefix="", canonical="", og_image=""):
     og = f'<meta property="og:image" content="{e(og_image)}">' if og_image else ""
@@ -91,7 +91,7 @@ def head(title, desc, prefix="", canonical="", og_image=""):
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:type" content="article"><meta property="og:locale" content="ur_PK">{og}
-<link rel="stylesheet" href="{prefix}style.css?v=1798659862"></head><body>"""
+<link rel="stylesheet" href="{prefix}style.css?v=1798660029"></head><body>"""
 
 def card(a, prefix=""):
     search = e(a["cat"] + " " + a["title"] + " " + a["excerpt"] + " " + " ".join(a.get("tags", [])))
@@ -135,7 +135,7 @@ index = head("گلوبل نیوز | Global News — اردو میں تازہ خ�
 index += header(active="taza") + ticker()
 index += """<div class="wrap"><section class="live-strip" aria-label="لائیو معلومات">
 <div><span id="liveWeatherLabel">🌦️ کراچی موسم</span><b id="liveWeather">لوڈ ہو رہا ہے…</b></div>
-<div><span>💵 ڈالر</span><b id="liveDollar">لوڈ ہو رہا ہے…</b></div>
+<div><span id="liveRateLabel">💵 ڈالر</span><b id="liveDollar">لوڈ ہو رہا ہے…</b></div>
 <div><span>🕌 اگلی نماز (کراچی)</span><b id="livePrayer">لوڈ ہو رہا ہے…</b></div>
 <div><span>🏏 کرکٹ</span><b><a href="category/khel.html">کھیل کی تازہ خبریں ←</a></b></div>
 </section></div>"""
