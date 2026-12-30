@@ -160,3 +160,5 @@ html[lang="sd"] body{font-family:"Noto Naskh Arabic","Noto Nastaliq Urdu",serif}
 
 body{line-height:1.95}
 h1,h2,h3,.logo strong{font-family:"Gulzar","Noto Nastaliq Urdu",serif;line-height:1.8}
+
+html[lang="ar"] h1,html[lang="ar"] h2,html[lang="ar"] h3,html[lang="ar"] .logo strong,html[lang="sd"] h1,html[lang="sd"] h2,html[lang="sd"] h3,html[lang="sd"] .logo strong{font-family:"Noto Naskh Arabic",serif!important;line-height:1.6}
