@@ -111,11 +111,17 @@ document.addEventListener("click",function(ev){
    if(!("speechSynthesis" in window)){ev.target.textContent="آواز دستیاب نہیں";return;}
    if(speechSynthesis.speaking){speechSynthesis.cancel();ev.target.textContent="🔊 خبر سنیں";return;}
    var art=document.querySelector(".article"); if(!art)return;
-   var u=new SpeechSynthesisUtterance(art.innerText); u.lang="ur-PK"; u.rate=0.95;
+   var parts=[]; var h=art.querySelector("h1"); if(h)parts.push(h.innerText);
+   var lead=art.querySelector(".lead"); if(lead)parts.push(lead.innerText);
+   art.querySelectorAll(":scope > p").forEach(function(p){if(!p.classList.contains("lead")&&p.innerText.indexOf("ماخذ:")!==0)parts.push(p.innerText);});
+   var text=parts.join("۔ ").replace(/[#←→•|\/\\]/g," ").replace(/\s+/g," ").trim();
+   var u=new SpeechSynthesisUtterance(text); u.lang="ur-PK"; u.rate=0.92; u.pitch=1;
+   var voices=speechSynthesis.getVoices();
+   var v=voices.find(function(x){return /^ur[-_]/i.test(x.lang);})||voices.find(function(x){return /urdu/i.test(x.name);})||voices.find(function(x){return /^hi[-_]/i.test(x.lang);});
+   if(v)u.voice=v;
    u.onend=function(){ev.target.textContent="🔊 خبر سنیں";};
    ev.target.textContent="⏹ روکیں"; speechSynthesis.speak(u);
  }
-});
 var amt=document.getElementById("convAmt"),cur=document.getElementById("convCur"),out=document.getElementById("convOut");
 if(amt&&cur&&out){
  fetch("https://open.er-api.com/v6/latest/PKR").then(function(r){return r.json();}).then(function(d){
