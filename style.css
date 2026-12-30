@@ -164,3 +164,8 @@ h1,h2,h3,.logo strong{font-family:"Gulzar","Noto Nastaliq Urdu",serif;line-heigh
 html[lang="ar"] h1,html[lang="ar"] h2,html[lang="ar"] h3,html[lang="ar"] .logo strong,html[lang="sd"] h1,html[lang="sd"] h2,html[lang="sd"] h3,html[lang="sd"] .logo strong{font-family:"Noto Naskh Arabic",serif!important;line-height:1.6}
 
 .social-links a{color:#fff;background:#1877f2;border-radius:20px;padding:1px 12px;margin-inline-end:6px;font-size:13px;font-weight:700}.social-links a:last-child{background:#25d366}
+
+html[data-theme="dark"]{--bg:#0d1220;--card:#171e33;--ink:#eef2ff;--line:#2a3554;--shadow:0 10px 30px rgba(0,0,0,.45)}
+html[data-theme="dark"] .card,html[data-theme="dark"] .side-box,html[data-theme="dark"] .article,html[data-theme="dark"] .live-strip div{background:var(--card);color:var(--ink)}
+html[data-theme="dark"] p,html[data-theme="dark"] .excerpt{color:#c9d4f2}
+#darkToggle{background:none;border:1px solid rgba(255,255,255,.4);border-radius:20px;cursor:pointer;font-size:14px;padding:0 10px}

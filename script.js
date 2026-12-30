@@ -95,3 +95,6 @@
     document.body.appendChild(gt);
   }
 })();
+
+(function(){try{if(localStorage.getItem("gn-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}
+document.addEventListener("click",function(ev){if(ev.target&&ev.target.id==="darkToggle"){var d=document.documentElement.getAttribute("data-theme")==="dark";if(d){document.documentElement.removeAttribute("data-theme");}else{document.documentElement.setAttribute("data-theme","dark");}try{localStorage.setItem("gn-theme",d?"light":"dark");}catch(e){}}});})();
