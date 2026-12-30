@@ -134,7 +134,8 @@ body{top:0!important}
 
 html[dir="ltr"] body{text-align:left}
 html[dir="ltr"] .hero-overlay,html[dir="ltr"] .side-story h3,html[dir="ltr"] .card .body,html[dir="ltr"] .article,html[dir="ltr"] .page,html[dir="ltr"] .side-box,html[dir="ltr"] .live-strip div{text-align:left}
-html[dir="ltr"] .ticker-track{animation-direction:reverse}
+html[dir="ltr"] .ticker,html.translated-ltr .ticker{direction:ltr}
+html[dir="ltr"] .ticker-track span,html.translated-ltr .ticker-track span{animation-direction:reverse}
 
 html.translated-ltr{direction:ltr!important}
 html.translated-ltr body{direction:ltr!important;text-align:left!important}

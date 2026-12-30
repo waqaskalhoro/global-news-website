@@ -39,10 +39,13 @@
   // Live strip: weather, dollar, prayer (free public APIs, client-side)
   function setText(id, txt){ var el=document.getElementById(id); if(el) el.textContent=txt; }
   if (document.getElementById("liveWeather")) {
-    fetch("https://wttr.in/Karachi?format=j1").then(function(r){return r.json();}).then(function(d){
-      var c=d.current_condition[0];
-      setText("liveWeather", c.temp_C + "°C، نمی " + c.humidity + "٪");
-    }).catch(function(){ setText("liveWeather","دستیاب نہیں"); });
+    var cities=[["کراچی",24.86,67.00],["حیدرآباد",25.38,68.37],["سکھر",27.70,68.86],["لاہور",31.55,74.34],["فیصل آباد",31.42,73.08],["گوجرانوالہ",32.19,74.19],["سیالکوٹ",32.49,74.52],["راولپنڈی",33.60,73.04],["اسلام آباد",33.73,73.09],["ملتان",30.16,71.52],["پشاور",34.01,71.58],["کوئٹہ",30.18,66.98]];
+    fetch("https://api.open-meteo.com/v1/forecast?latitude="+cities.map(function(c){return c[1];}).join(",")+"&longitude="+cities.map(function(c){return c[2];}).join(",")+"&current=temperature_2m,weather_code&timezone=Asia%2FKarachi")
+      .then(function(r){return r.json();}).then(function(d){
+        var arr=Array.isArray(d)?d:[d], icons={0:"☀️",1:"🌤️",2:"⛅",3:"☁️",45:"🌫️",48:"🌫️",51:"🌦️",53:"🌦️",55:"🌧️",61:"🌧️",63:"🌧️",65:"🌧️",71:"🌨️",73:"🌨️",75:"❄️",80:"🌦️",81:"🌧️",82:"⛈️",95:"⛈️"}, i=0;
+        function show(){ var c=arr[i]&&arr[i].current; setText("liveWeatherLabel","🌦️ "+cities[i][0]+" موسم"); setText("liveWeather", c?((icons[c.weather_code]||"🌡️")+" "+Math.round(c.temperature_2m)+"°C"):"—"); i=(i+1)%cities.length; }
+        show(); setInterval(show,3000);
+      }).catch(function(){ setText("liveWeather","دستیاب نہیں"); });
     fetch("https://open.er-api.com/v6/latest/USD").then(function(r){return r.json();}).then(function(d){
       setText("liveDollar", "1 ڈالر = " + d.rates.PKR.toFixed(2) + " روپے");
     }).catch(function(){ setText("liveDollar","دستیاب نہیں"); });
@@ -84,16 +87,5 @@
     var gt = document.createElement("script");
     gt.src = "https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
     document.body.appendChild(gt);
-  }
-  var wxEls = document.querySelectorAll(".wx-city");
-  if (wxEls.length) {
-    var lats=[], lons=[];
-    wxEls.forEach(function(el){ lats.push(el.getAttribute("data-lat")); lons.push(el.getAttribute("data-lon")); });
-    fetch("https://api.open-meteo.com/v1/forecast?latitude="+lats.join(",")+"&longitude="+lons.join(",")+"&current=temperature_2m,weather_code&timezone=Asia%2FKarachi")
-      .then(function(r){return r.json();}).then(function(d){
-        var arr = Array.isArray(d) ? d : [d];
-        var icons={0:"☀️",1:"🌤️",2:"⛅",3:"☁️",45:"🌫️",48:"🌫️",51:"🌦️",53:"🌦️",55:"🌧️",61:"🌧️",63:"🌧️",65:"🌧️",71:"🌨️",73:"🌨️",75:"❄️",80:"🌦️",81:"🌧️",82:"⛈️",95:"⛈️"};
-        wxEls.forEach(function(el,i){ var c=arr[i]&&arr[i].current; el.textContent = c ? ((icons[c.weather_code]||"🌡️")+" "+Math.round(c.temperature_2m)+"°C") : "—"; });
-      }).catch(function(){ wxEls.forEach(function(el){ el.textContent="—"; }); });
   }
 })();
