@@ -53,4 +53,28 @@
       setText("livePrayer", next || ("فجر "+t.Fajr));
     }).catch(function(){ setText("livePrayer","دستیاب نہیں"); });
   }
+  // Language switcher (Google Translate): Urdu / English / Sindhi / Arabic
+  var langBtns = document.querySelectorAll(".lang-switch button");
+  if (langBtns.length) {
+    var m = document.cookie.match(/googtrans=\/ur\/(\w+)/);
+    var cur = m ? m[1] : "ur";
+    langBtns.forEach(function (b) {
+      if (b.getAttribute("data-lang") === cur) b.classList.add("active");
+      b.addEventListener("click", function () {
+        var lang = b.getAttribute("data-lang");
+        if (lang === "ur") {
+          document.cookie = "googtrans=;path=/;expires=Thu, 01 Jan 1970 00:00:00 GMT";
+        } else {
+          document.cookie = "googtrans=/ur/" + lang + ";path=/";
+        }
+        location.reload();
+      });
+    });
+    window.googleTranslateElementInit = function () {
+      new google.translate.TranslateElement({pageLanguage: "ur", includedLanguages: "ur,en,sd,ar", autoDisplay: false}, "google_translate_element");
+    };
+    var gt = document.createElement("script");
+    gt.src = "https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
+    document.body.appendChild(gt);
+  }
 })();

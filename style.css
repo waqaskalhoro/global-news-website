@@ -125,3 +125,9 @@ footer{background:var(--navy);color:#dbe7ff;margin-top:30px}
 .live-strip span{display:block;font-size:14px;color:#444;font-weight:700}
 .live-strip b{font-size:18px;color:var(--blue)}
 @media(max-width:820px){.live-strip{grid-template-columns:1fr 1fr}}
+
+.lang-switch{display:inline-flex;gap:6px;flex-wrap:wrap}
+.lang-switch button{border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;border-radius:999px;padding:1px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.lang-switch button:hover,.lang-switch button.active{background:var(--red);border-color:var(--red)}
+.goog-te-banner-frame{display:none!important}
+body{top:0!important}
