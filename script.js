@@ -108,23 +108,26 @@ document.addEventListener("click",function(ev){
  if(ev.target.id==="fontPlus"){fs=Math.min(140,fs+10);applyFont();}
  if(ev.target.id==="fontMinus"){fs=Math.max(80,fs-10);applyFont();}
  if(ev.target.id==="listenBtn"){
-   if(!("speechSynthesis" in window)){ev.target.textContent="آواز دستیاب نہیں";return;}
-   if(speechSynthesis.speaking){speechSynthesis.cancel();ev.target.textContent="🔊 خبر سنیں";return;}
+   var btn=ev.target;
+   if(window.__gnAudio){window.__gnAudio.pause();window.__gnAudio=null;btn.textContent="🔊 خبر سنیں";return;}
    var art=document.querySelector(".article"); if(!art)return;
    var parts=[]; var h=art.querySelector("h1"); if(h)parts.push(h.innerText);
    var lead=art.querySelector(".lead"); if(lead)parts.push(lead.innerText);
    art.querySelectorAll(":scope > p").forEach(function(p){if(!p.classList.contains("lead")&&p.innerText.indexOf("ماخذ:")!==0)parts.push(p.innerText);});
    var text=parts.join("۔ ").replace(/[#←→•|\/\\]/g," ").replace(/\s+/g," ").trim();
-   var u=new SpeechSynthesisUtterance(text); u.lang="ur-PK"; u.rate=0.92; u.pitch=1;
-   var voices=speechSynthesis.getVoices();
-   var v=voices.find(function(x){return /^ur[-_]/i.test(x.lang);})||voices.find(function(x){return /urdu/i.test(x.name);})||voices.find(function(x){return /^hi[-_]/i.test(x.lang);});
-   if(v)u.voice=v;
-   u.onend=function(){ev.target.textContent="🔊 خبر سنیں";};
-   speechSynthesis.cancel();
-   var chunks=text.split(/۔/).map(function(x){return x.trim();}).filter(Boolean);
-   chunks.forEach(function(c,i){var uu=new SpeechSynthesisUtterance(c);uu.lang="ur-PK";uu.rate=0.92;if(v)uu.voice=v;if(i===chunks.length-1)uu.onend=function(){ev.target.textContent="🔊 خبر سنیں";};speechSynthesis.speak(uu);});
-   if(speechSynthesis.resume)speechSynthesis.resume();
-   ev.target.textContent="⏹ روکیں";
+   var chunks=[]; var cur="";
+   text.split("۔").forEach(function(s){s=s.trim();if(!s)return;while(s.length>170){chunks.push(s.slice(0,170));s=s.slice(170);}if((cur+" "+s).length>170){if(cur)chunks.push(cur);cur=s;}else{cur=cur?cur+"۔ "+s:s;}});
+   if(cur)chunks.push(cur);
+   var i=0; btn.textContent="⏹ روکیں";
+   function playNext(){
+     if(i>=chunks.length){window.__gnAudio=null;btn.textContent="🔊 خبر سنیں";return;}
+     var a=new Audio("https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ur&q="+encodeURIComponent(chunks[i]));
+     window.__gnAudio=a; i++;
+     a.onended=playNext;
+     a.onerror=function(){btn.textContent="آواز دستیاب نہیں";window.__gnAudio=null;};
+     a.play().catch(function(){btn.textContent="آواز دستیاب نہیں";window.__gnAudio=null;});
+   }
+   playNext();
  }
 });
 var amt=document.getElementById("convAmt"),cur=document.getElementById("convCur"),out=document.getElementById("convOut");
