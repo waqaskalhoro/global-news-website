@@ -63,7 +63,7 @@ def header(prefix="", active=""):
     return f"""<header class="topbar"><div class="wrap topbar-in">
 <span id="today">گلوبل نیوز</span>
 <span class="live"><span class="dot"></span>لائیو اپڈیٹس</span>
-<button id="darkToggle" type="button" aria-label="ڈارک موڈ">🌙</button><span class="lang-switch" aria-label="زبان منتخب کریں"><button data-lang="ur">اردو</button><button data-lang="en">English</button><button data-lang="sd">سنڌي</button><button data-lang="ar">العربية</button></span>
+<button id="fontMinus" type="button" aria-label="حروف چھوٹے">A-</button><button id="fontPlus" type="button" aria-label="حروف بڑے">A+</button><button id="darkToggle" type="button" aria-label="ڈارک موڈ">🌙</button><span class="lang-switch" aria-label="زبان منتخب کریں"><button data-lang="ur">اردو</button><button data-lang="en">English</button><button data-lang="sd">سنڌي</button><button data-lang="ar">العربية</button></span>
 <div id="google_translate_element" hidden></div></div></header>
 <header class="masthead"><div class="wrap mast-in">
 <a class="logo" href="{prefix}index.html">
@@ -88,7 +88,7 @@ def footer(prefix=""):
 <nav><a href="{prefix}about.html">ہمارے بارے میں</a><a href="{prefix}contact.html">رابطہ کریں</a><a href="{prefix}privacy.html">پرائیویسی پالیسی</a><a href="{prefix}terms.html">شرائط و ضوابط</a></nav>
 <small>© <span id="year"></span> گلوبل نیوز — خبریں مستند ذرائع سے، ہر خبر کے ساتھ ماخذ درج ہے۔ آخری اپڈیٹ: {e(UPDATED)}</small>
 </div></footer>
-<script src="{prefix}script.js?v=1798660588"></script></body></html>"""
+<script src="{prefix}script.js?v=1798660757"></script></body></html>"""
 
 def head(title, desc, prefix="", canonical="", og_image=""):
     og = f'<meta property="og:image" content="{e(og_image)}">' if og_image else ""
@@ -102,7 +102,7 @@ def head(title, desc, prefix="", canonical="", og_image=""):
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:type" content="article"><meta property="og:locale" content="ur_PK">{og}
-<link rel="stylesheet" href="{prefix}style.css?v=1798660588"></head><body>"""
+<link rel="stylesheet" href="{prefix}style.css?v=1798660757"></head><body>"""
 
 def card(a, prefix=""):
     search = e(a["cat"] + " " + a["title"] + " " + a["excerpt"] + " " + " ".join(a.get("tags", [])))
@@ -173,6 +173,7 @@ index += f"""<main class="wrap">
 </aside>
 </div>
 {sections}
+<section class="converter"><h2>💱 کرنسی کنورٹر</h2><div class="conv-row"><input id="convAmt" type="number" value="100" min="0"><select id="convCur"><option value="USD">امریکی ڈالر</option><option value="SAR">سعودی ریال</option><option value="AED">اماراتی درہم</option><option value="GBP">برطانوی پاؤنڈ</option><option value="EUR">یورو</option><option value="QAR">قطری ریال</option></select><b id="convOut">…</b></div></section>
 <section class="cats">{cats_tiles}</section>
 </main>""" + footer()
 with open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8") as f:
@@ -196,7 +197,7 @@ for a in ARTICLES:
 <span class="tag red">{e(a['cat'])}</span>
 <h1>{e(a['title'])}</h1>
 <p class="lead">{e(a['excerpt'])}</p>
-<div class="meta-bar"><span>✍️ گلوبل نیوز ڈیسک</span>
+<button id="listenBtn" type="button">🔊 خبر سنیں</button><div class="meta-bar"><span>✍️ گلوبل نیوز ڈیسک</span>
 <span>📅 {e(a['date'])}</span><span>📰 ماخذ: {e(a['source'])}</span></div>
 <figure><img src="{e(img_src(a, '../'))}" alt="{e(a['title'])}">
 <figcaption>{e(a['imageCredit'])} — <a href="{e(a['imagePage'])}" target="_blank" rel="noopener">اصل تصویر دیکھیں</a></figcaption></figure>

@@ -98,3 +98,29 @@
 
 (function(){try{if(localStorage.getItem("gn-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}
 document.addEventListener("click",function(ev){if(ev.target&&ev.target.id==="darkToggle"){var d=document.documentElement.getAttribute("data-theme")==="dark";if(d){document.documentElement.removeAttribute("data-theme");}else{document.documentElement.setAttribute("data-theme","dark");}try{localStorage.setItem("gn-theme",d?"light":"dark");}catch(e){}}});})();
+
+(function(){
+var fs=100; try{fs=parseInt(localStorage.getItem("gn-font")||"100",10)||100;}catch(e){}
+function applyFont(){document.body.style.fontSize=fs+"%";try{localStorage.setItem("gn-font",String(fs));}catch(e){}}
+if(fs!==100)applyFont();
+document.addEventListener("click",function(ev){
+ if(!ev.target)return;
+ if(ev.target.id==="fontPlus"){fs=Math.min(140,fs+10);applyFont();}
+ if(ev.target.id==="fontMinus"){fs=Math.max(80,fs-10);applyFont();}
+ if(ev.target.id==="listenBtn"){
+   if(!("speechSynthesis" in window)){ev.target.textContent="آواز دستیاب نہیں";return;}
+   if(speechSynthesis.speaking){speechSynthesis.cancel();ev.target.textContent="🔊 خبر سنیں";return;}
+   var art=document.querySelector(".article"); if(!art)return;
+   var u=new SpeechSynthesisUtterance(art.innerText); u.lang="ur-PK"; u.rate=0.95;
+   u.onend=function(){ev.target.textContent="🔊 خبر سنیں";};
+   ev.target.textContent="⏹ روکیں"; speechSynthesis.speak(u);
+ }
+});
+var amt=document.getElementById("convAmt"),cur=document.getElementById("convCur"),out=document.getElementById("convOut");
+if(amt&&cur&&out){
+ fetch("https://open.er-api.com/v6/latest/PKR").then(function(r){return r.json();}).then(function(d){
+  function calc(){var v=parseFloat(amt.value)||0;var rate=d.rates[cur.value];out.textContent=rate?("= "+(v/rate).toLocaleString("en-US",{maximumFractionDigits:0})+" پاکستانی روپے"):"دستیاب نہیں";}
+  amt.addEventListener("input",calc);cur.addEventListener("change",calc);calc();
+ }).catch(function(){out.textContent="دستیاب نہیں";});
+}
+})();
