@@ -61,6 +61,7 @@
     if (cur === "en") {
       document.documentElement.setAttribute("dir", "ltr");
       document.documentElement.setAttribute("lang", "en");
+      setInterval(function(){ if(document.documentElement.getAttribute("dir")!=="ltr") document.documentElement.setAttribute("dir","ltr"); }, 500);
     } else {
       document.documentElement.setAttribute("dir", "rtl");
       document.documentElement.setAttribute("lang", cur);

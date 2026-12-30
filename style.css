@@ -135,3 +135,7 @@ body{top:0!important}
 html[dir="ltr"] body{text-align:left}
 html[dir="ltr"] .hero-overlay,html[dir="ltr"] .side-story h3,html[dir="ltr"] .card .body,html[dir="ltr"] .article,html[dir="ltr"] .page,html[dir="ltr"] .side-box,html[dir="ltr"] .live-strip div{text-align:left}
 html[dir="ltr"] .ticker-track{animation-direction:reverse}
+
+html.translated-ltr{direction:ltr!important}
+html.translated-ltr body{direction:ltr!important;text-align:left!important}
+html.translated-ltr .hero-overlay,html.translated-ltr .side-story h3,html.translated-ltr .card .body,html.translated-ltr .article,html.translated-ltr .page,html.translated-ltr .side-box,html.translated-ltr .live-strip div,html.translated-ltr h1,html.translated-ltr h2,html.translated-ltr h3,html.translated-ltr p{text-align:left!important}
