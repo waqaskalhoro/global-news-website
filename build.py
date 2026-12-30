@@ -88,7 +88,7 @@ def footer(prefix=""):
 <nav><a href="{prefix}about.html">ہمارے بارے میں</a><a href="{prefix}contact.html">رابطہ کریں</a><a href="{prefix}privacy.html">پرائیویسی پالیسی</a><a href="{prefix}terms.html">شرائط و ضوابط</a></nav>
 <small>© <span id="year"></span> گلوبل نیوز — خبریں مستند ذرائع سے، ہر خبر کے ساتھ ماخذ درج ہے۔ آخری اپڈیٹ: {e(UPDATED)}</small>
 </div></footer>
-<script src="{prefix}script.js?v=1798661615"></script></body></html>"""
+<script src="{prefix}script.js?v=1798661629"></script></body></html>"""
 
 def head(title, desc, prefix="", canonical="", og_image=""):
     og = f'<meta property="og:image" content="{e(og_image)}">' if og_image else ""
@@ -102,7 +102,7 @@ def head(title, desc, prefix="", canonical="", og_image=""):
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:type" content="article"><meta property="og:locale" content="ur_PK">{og}
-<link rel="stylesheet" href="{prefix}style.css?v=1798661615"></head><body>"""
+<link rel="stylesheet" href="{prefix}style.css?v=1798661629"></head><body>"""
 
 def card(a, prefix=""):
     search = e(a["cat"] + " " + a["title"] + " " + a["excerpt"] + " " + " ".join(a.get("tags", [])))
@@ -222,7 +222,7 @@ for slug, name in CATS:
     page = head(f"{name} کی خبریں | گلوبل نیوز",
                 f"گلوبل نیوز — {name} کی تازہ ترین اردو خبریں مستند ذرائع سے۔",
                 prefix="../", canonical=f"{BASE}/category/{slug}.html")
-    page += header(prefix="../", active=slug) + ticker("../")
+    page += header(prefix="../", active=slug)
     grid = "".join(card(a, "../") for a in arts) or '<p class="empty">اس شعبے میں فی الحال کوئی خبر نہیں۔</p>'
     page += f"""<main class="wrap">
 <nav class="breadcrumb"><a href="../index.html">ہوم</a> ← {name}</nav>
