@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Gulzar&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;700&display=swap");
 @import url('https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap');
 *{box-sizing:border-box}
 :root{--blue:#0b3d91;--navy:#071f4d;--red:#e63946;--darkred:#c1121f;--gold:#ffd166;--ink:#111;--bg:#eef2f9;--card:#fff;--line:#e2e9f5;--shadow:0 10px 30px rgba(7,31,77,.12);--radius:18px}
@@ -152,3 +154,9 @@ html.translated-ltr .hero-overlay,html.translated-ltr .side-story h3,html.transl
 .masthead{position:relative;overflow:hidden;background-image:radial-gradient(circle at 88% 20%,rgba(255,255,255,.22) 0 90px,transparent 91px),radial-gradient(circle at 12% 85%,rgba(255,60,80,.28) 0 70px,transparent 71px),repeating-radial-gradient(circle at 88% 20%,transparent 0 34px,rgba(255,255,255,.13) 35px 36px),linear-gradient(135deg,var(--blue),#0a2a66 55%,#7a1020)}
 .masthead::before{content:"🌐  📰  📡  🎙️  🌍";position:absolute;inset:auto 0 2px 0;text-align:center;font-size:34px;letter-spacing:38px;opacity:.16;pointer-events:none;white-space:nowrap}
 .masthead .wrap{position:relative;z-index:1}
+
+html[lang="ar"] body{font-family:"Noto Naskh Arabic",serif;direction:rtl;text-align:right}
+html[lang="sd"] body{font-family:"Noto Naskh Arabic","Noto Nastaliq Urdu",serif}
+
+body{line-height:1.95}
+h1,h2,h3,.logo strong{font-family:"Gulzar","Noto Nastaliq Urdu",serif;line-height:1.8}
