@@ -21,10 +21,10 @@ import json, html, os, urllib.parse
 ROOT = os.path.dirname(os.path.abspath(__file__))
 BASE = "https://waqaskalhoro.github.io/global-news-website"
 CATS = [("taza", "تازہ خبر"), ("pakistan", "پاکستان"), ("dunya", "دنیا"),
-        ("khel", "کھیل"), ("mausam", "موسم"), ("ai", "مصنوعی ذہانت"), ("rozgar", "روزگار")]
-CAT_ICON = {"pakistan": "🇵🇰", "dunya": "🌍", "khel": "🏏", "mausam": "🌦️", "ai": "🤖", "rozgar": "💼"}
+        ("khel", "کھیل"), ("mausam", "موسم"), ("ai", "مصنوعی ذہانت"), ("rozgar", "روزگار"), ("karobar", "کاروبار"), ("tafreeh", "تفریح")]
+CAT_ICON = {"pakistan": "🇵🇰", "dunya": "🌍", "khel": "🏏", "mausam": "🌦️", "ai": "🤖", "rozgar": "💼", "karobar": "📈", "tafreeh": "🎬"}
 CAT_SUB = {"pakistan": "ملکی خبریں", "dunya": "عالمی خبریں",
-           "khel": "کرکٹ اور مزید", "mausam": "روزانہ اپڈیٹ", "ai": "اے آئی اور ٹیکنالوجی", "rozgar": "نوکریاں اور داخلے"}
+           "khel": "کرکٹ اور مزید", "mausam": "روزانہ اپڈیٹ", "ai": "اے آئی اور ٹیکنالوجی", "rozgar": "نوکریاں اور داخلے", "karobar": "ڈالر، سونا، مارکیٹ", "tafreeh": "ڈراما، فلم، شوبز"}
 
 with open(os.path.join(ROOT, "news.json"), encoding="utf-8") as f:
     DATA = json.load(f)
@@ -77,7 +77,7 @@ def footer(prefix=""):
 <nav><a href="{prefix}about.html">ہمارے بارے میں</a><a href="{prefix}contact.html">رابطہ کریں</a><a href="{prefix}privacy.html">پرائیویسی پالیسی</a><a href="{prefix}terms.html">شرائط و ضوابط</a></nav>
 <small>© <span id="year"></span> گلوبل نیوز — خبریں مستند ذرائع سے، ہر خبر کے ساتھ ماخذ درج ہے۔ آخری اپڈیٹ: {e(UPDATED)}</small>
 </div></footer>
-<script src="{prefix}script.js?v=1798660171"></script></body></html>"""
+<script src="{prefix}script.js?v=1798660298"></script></body></html>"""
 
 def head(title, desc, prefix="", canonical="", og_image=""):
     og = f'<meta property="og:image" content="{e(og_image)}">' if og_image else ""
@@ -91,7 +91,7 @@ def head(title, desc, prefix="", canonical="", og_image=""):
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:type" content="article"><meta property="og:locale" content="ur_PK">{og}
-<link rel="stylesheet" href="{prefix}style.css?v=1798660171"></head><body>"""
+<link rel="stylesheet" href="{prefix}style.css?v=1798660298"></head><body>"""
 
 def card(a, prefix=""):
     search = e(a["cat"] + " " + a["title"] + " " + a["excerpt"] + " " + " ".join(a.get("tags", [])))
