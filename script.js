@@ -121,7 +121,7 @@ document.addEventListener("click",function(ev){
    var i=0; btn.textContent="⏹ روکیں";
    function playNext(){
      if(i>=chunks.length){window.__gnAudio=null;btn.textContent="🔊 خبر سنیں";return;}
-     var a=new Audio("https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ur&q="+encodeURIComponent(chunks[i]));
+     var a=new Audio();a.referrerPolicy="no-referrer";a.src=("https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ur&q="+encodeURIComponent(chunks[i]));
      window.__gnAudio=a; i++;
      a.onended=playNext;
      a.onerror=function(){btn.textContent="آواز دستیاب نہیں";window.__gnAudio=null;};
