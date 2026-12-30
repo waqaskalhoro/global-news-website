@@ -88,7 +88,7 @@ def footer(prefix=""):
 <nav><a href="{prefix}about.html">ہمارے بارے میں</a><a href="{prefix}contact.html">رابطہ کریں</a><a href="{prefix}privacy.html">پرائیویسی پالیسی</a><a href="{prefix}terms.html">شرائط و ضوابط</a></nav>
 <small>© <span id="year"></span> گلوبل نیوز — خبریں مستند ذرائع سے، ہر خبر کے ساتھ ماخذ درج ہے۔ آخری اپڈیٹ: {e(UPDATED)}</small>
 </div></footer>
-<script src="{prefix}script.js?v=1798660997"></script></body></html>"""
+<script src="{prefix}script.js?v=1798661117"></script></body></html>"""
 
 def head(title, desc, prefix="", canonical="", og_image=""):
     og = f'<meta property="og:image" content="{e(og_image)}">' if og_image else ""
@@ -102,7 +102,7 @@ def head(title, desc, prefix="", canonical="", og_image=""):
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:type" content="article"><meta property="og:locale" content="ur_PK">{og}
-<link rel="stylesheet" href="{prefix}style.css?v=1798660997"></head><body>"""
+<link rel="stylesheet" href="{prefix}style.css?v=1798661117"></head><body>"""
 
 def card(a, prefix=""):
     search = e(a["cat"] + " " + a["title"] + " " + a["excerpt"] + " " + " ".join(a.get("tags", [])))

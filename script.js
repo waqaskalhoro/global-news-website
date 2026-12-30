@@ -120,8 +120,13 @@ document.addEventListener("click",function(ev){
    var v=voices.find(function(x){return /^ur[-_]/i.test(x.lang);})||voices.find(function(x){return /urdu/i.test(x.name);})||voices.find(function(x){return /^hi[-_]/i.test(x.lang);});
    if(v)u.voice=v;
    u.onend=function(){ev.target.textContent="🔊 خبر سنیں";};
-   ev.target.textContent="⏹ روکیں"; speechSynthesis.speak(u);
+   speechSynthesis.cancel();
+   var chunks=text.split(/۔/).map(function(x){return x.trim();}).filter(Boolean);
+   chunks.forEach(function(c,i){var uu=new SpeechSynthesisUtterance(c);uu.lang="ur-PK";uu.rate=0.92;if(v)uu.voice=v;if(i===chunks.length-1)uu.onend=function(){ev.target.textContent="🔊 خبر سنیں";};speechSynthesis.speak(uu);});
+   if(speechSynthesis.resume)speechSynthesis.resume();
+   ev.target.textContent="⏹ روکیں";
  }
+});
 var amt=document.getElementById("convAmt"),cur=document.getElementById("convCur"),out=document.getElementById("convOut");
 if(amt&&cur&&out){
  fetch("https://open.er-api.com/v6/latest/PKR").then(function(r){return r.json();}).then(function(d){
