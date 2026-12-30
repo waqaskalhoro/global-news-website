@@ -21,10 +21,21 @@ import json, html, os, urllib.parse
 ROOT = os.path.dirname(os.path.abspath(__file__))
 BASE = "https://waqaskalhoro.github.io/global-news-website"
 CATS = [("taza", "تازہ خبر"), ("pakistan", "پاکستان"), ("dunya", "دنیا"),
-        ("khel", "کھیل"), ("mausam", "موسم"), ("ai", "مصنوعی ذہانت"), ("rozgar", "روزگار"), ("karobar", "کاروبار"), ("tafreeh", "تفریح")]
-CAT_ICON = {"pakistan": "🇵🇰", "dunya": "🌍", "khel": "🏏", "mausam": "🌦️", "ai": "🤖", "rozgar": "💼", "karobar": "📈", "tafreeh": "🎬"}
+        ("khel", "کھیل"), ("mausam", "موسم"), ("ai", "مصنوعی ذہانت"), ("rozgar", "روزگار"), ("karobar", "کاروبار"), ("tafreeh", "تفریح"), ("sindh", "سندھ"), ("punjab", "پنجاب"), ("kp", "خیبر پختونخوا"), ("balochistan", "بلوچستان")]
+CAT_ICON = {"pakistan": "🇵🇰", "dunya": "🌍", "khel": "🏏", "mausam": "🌦️", "ai": "🤖", "rozgar": "💼", "karobar": "📈", "tafreeh": "🎬", "sindh": "🌊", "punjab": "🌾", "kp": "⛰️", "balochistan": "🏜️"}
 CAT_SUB = {"pakistan": "ملکی خبریں", "dunya": "عالمی خبریں",
-           "khel": "کرکٹ اور مزید", "mausam": "روزانہ اپڈیٹ", "ai": "اے آئی اور ٹیکنالوجی", "rozgar": "نوکریاں اور داخلے", "karobar": "ڈالر، سونا، مارکیٹ", "tafreeh": "ڈراما، فلم، شوبز"}
+           "khel": "کرکٹ اور مزید", "mausam": "روزانہ اپڈیٹ", "ai": "اے آئی اور ٹیکنالوجی", "rozgar": "نوکریاں اور داخلے", "karobar": "ڈالر، سونا، مارکیٹ", "tafreeh": "ڈراما، فلم، شوبز", "sindh": "سندھ کی خبریں", "punjab": "پنجاب کی خبریں", "kp": "خیبر پختونخوا کی خبریں", "balochistan": "بلوچستان کی خبریں"}
+
+PROV_KEYS = {"sindh": ["کراچی", "سندھ", "حیدرآباد", "سکھر", "لاڑکانہ", "گڑھی خدا بخش"],
+             "punjab": ["لاہور", "پنجاب", "فیصل آباد", "راولپنڈی", "ملتان", "چنیوٹ", "شیخوپورہ", "مری"],
+             "kp": ["پشاور", "خیبر پختونخوا", "کوہاٹ", "ہنگو", "ٹانک", "سوات", "دیر"],
+             "balochistan": ["کوئٹہ", "بلوچستان", "قلات", "زیارت", "گوادر"]}
+def cat_articles(slug):
+    if slug == "taza":
+        return ARTICLES
+    if slug in PROV_KEYS:
+        return [a for a in ARTICLES if any(k in a["title"] + a.get("excerpt","") + " ".join(a["body"]) for k in PROV_KEYS[slug])]
+    return [a for a in ARTICLES if a["catSlug"] == slug]
 
 with open(os.path.join(ROOT, "news.json"), encoding="utf-8") as f:
     DATA = json.load(f)
@@ -77,7 +88,7 @@ def footer(prefix=""):
 <nav><a href="{prefix}about.html">ہمارے بارے میں</a><a href="{prefix}contact.html">رابطہ کریں</a><a href="{prefix}privacy.html">پرائیویسی پالیسی</a><a href="{prefix}terms.html">شرائط و ضوابط</a></nav>
 <small>© <span id="year"></span> گلوبل نیوز — خبریں مستند ذرائع سے، ہر خبر کے ساتھ ماخذ درج ہے۔ آخری اپڈیٹ: {e(UPDATED)}</small>
 </div></footer>
-<script src="{prefix}script.js?v=1798660474"></script></body></html>"""
+<script src="{prefix}script.js?v=1798660588"></script></body></html>"""
 
 def head(title, desc, prefix="", canonical="", og_image=""):
     og = f'<meta property="og:image" content="{e(og_image)}">' if og_image else ""
@@ -91,7 +102,7 @@ def head(title, desc, prefix="", canonical="", og_image=""):
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:type" content="article"><meta property="og:locale" content="ur_PK">{og}
-<link rel="stylesheet" href="{prefix}style.css?v=1798660474"></head><body>"""
+<link rel="stylesheet" href="{prefix}style.css?v=1798660588"></head><body>"""
 
 def card(a, prefix=""):
     search = e(a["cat"] + " " + a["title"] + " " + a["excerpt"] + " " + " ".join(a.get("tags", [])))
@@ -120,7 +131,7 @@ most_read = "\n".join(
     for i, a in enumerate(ARTICLES[:5], 1))
 sections = ""
 for slug, name in CATS[1:]:
-    arts = [a for a in ARTICLES if a["catSlug"] == slug]
+    arts = cat_articles(slug)
     if not arts:
         continue
     sections += f"""<section id="{slug}"><div class="sec-head"><h2>{name}</h2>
@@ -206,7 +217,7 @@ for a in ARTICLES:
 # ---------- category pages ----------
 os.makedirs(os.path.join(ROOT, "category"), exist_ok=True)
 for slug, name in CATS:
-    arts = ARTICLES if slug == "taza" else [a for a in ARTICLES if a["catSlug"] == slug]
+    arts = cat_articles(slug)
     page = head(f"{name} کی خبریں | گلوبل نیوز",
                 f"گلوبل نیوز — {name} کی تازہ ترین اردو خبریں مستند ذرائع سے۔",
                 prefix="../", canonical=f"{BASE}/category/{slug}.html")
