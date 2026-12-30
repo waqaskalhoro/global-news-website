@@ -77,7 +77,7 @@ def footer(prefix=""):
 <nav><a href="{prefix}about.html">ہمارے بارے میں</a><a href="{prefix}contact.html">رابطہ کریں</a><a href="{prefix}privacy.html">پرائیویسی پالیسی</a><a href="{prefix}terms.html">شرائط و ضوابط</a></nav>
 <small>© <span id="year"></span> گلوبل نیوز — خبریں مستند ذرائع سے، ہر خبر کے ساتھ ماخذ درج ہے۔ آخری اپڈیٹ: {e(UPDATED)}</small>
 </div></footer>
-<script src="{prefix}script.js?v=1798658175"></script></body></html>"""
+<script src="{prefix}script.js?v=1798658435"></script></body></html>"""
 
 def head(title, desc, prefix="", canonical="", og_image=""):
     og = f'<meta property="og:image" content="{e(og_image)}">' if og_image else ""
@@ -91,7 +91,7 @@ def head(title, desc, prefix="", canonical="", og_image=""):
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:type" content="article"><meta property="og:locale" content="ur_PK">{og}
-<link rel="stylesheet" href="{prefix}style.css?v=1798658175"></head><body>"""
+<link rel="stylesheet" href="{prefix}style.css?v=1798658435"></head><body>"""
 
 def card(a, prefix=""):
     search = e(a["cat"] + " " + a["title"] + " " + a["excerpt"] + " " + " ".join(a.get("tags", [])))
@@ -138,7 +138,7 @@ index += """<div class="wrap"><section class="live-strip" aria-label="لائیو
 <div><span>💵 ڈالر</span><b id="liveDollar">لوڈ ہو رہا ہے…</b></div>
 <div><span>🕌 اگلی نماز (کراچی)</span><b id="livePrayer">لوڈ ہو رہا ہے…</b></div>
 <div><span>🏏 کرکٹ</span><b><a href="category/khel.html">کھیل کی تازہ خبریں ←</a></b></div>
-</section></div>"""
+</section><section class="wx-cities"><h2>🌦️ پاکستان کے بڑے شہروں کا موسم</h2><div class="wx-grid"><div><span>کراچی</span><b class="wx-city" data-lat="24.86" data-lon="67.0">…</b></div><div><span>حیدرآباد</span><b class="wx-city" data-lat="25.38" data-lon="68.37">…</b></div><div><span>سکھر</span><b class="wx-city" data-lat="27.7" data-lon="68.86">…</b></div><div><span>لاہور</span><b class="wx-city" data-lat="31.55" data-lon="74.34">…</b></div><div><span>فیصل آباد</span><b class="wx-city" data-lat="31.42" data-lon="73.08">…</b></div><div><span>گوجرانوالہ</span><b class="wx-city" data-lat="32.19" data-lon="74.19">…</b></div><div><span>سیالکوٹ</span><b class="wx-city" data-lat="32.49" data-lon="74.52">…</b></div><div><span>راولپنڈی</span><b class="wx-city" data-lat="33.6" data-lon="73.04">…</b></div><div><span>اسلام آباد</span><b class="wx-city" data-lat="33.73" data-lon="73.09">…</b></div><div><span>ملتان</span><b class="wx-city" data-lat="30.16" data-lon="71.52">…</b></div><div><span>پشاور</span><b class="wx-city" data-lat="34.01" data-lon="71.58">…</b></div><div><span>کوئٹہ</span><b class="wx-city" data-lat="30.18" data-lon="66.98">…</b></div></div></section></div>"""
 index += f"""<main class="wrap">
 <section class="hero" id="taza">
 <article class="hero-main">
