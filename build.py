@@ -21,10 +21,10 @@ import json, html, os, urllib.parse
 ROOT = os.path.dirname(os.path.abspath(__file__))
 BASE = "https://waqaskalhoro.github.io/global-news-website"
 CATS = [("taza", "تازہ خبر"), ("pakistan", "پاکستان"), ("dunya", "دنیا"),
-        ("khel", "کھیل"), ("mausam", "موسم")]
-CAT_ICON = {"pakistan": "🇵🇰", "dunya": "🌍", "khel": "🏏", "mausam": "🌦️"}
+        ("khel", "کھیل"), ("mausam", "موسم"), ("ai", "مصنوعی ذہانت")]
+CAT_ICON = {"pakistan": "🇵🇰", "dunya": "🌍", "khel": "🏏", "mausam": "🌦️", "ai": "🤖"}
 CAT_SUB = {"pakistan": "ملکی خبریں", "dunya": "عالمی خبریں",
-           "khel": "کرکٹ اور مزید", "mausam": "روزانہ اپڈیٹ"}
+           "khel": "کرکٹ اور مزید", "mausam": "روزانہ اپڈیٹ", "ai": "اے آئی اور ٹیکنالوجی"}
 
 with open(os.path.join(ROOT, "news.json"), encoding="utf-8") as f:
     DATA = json.load(f)
