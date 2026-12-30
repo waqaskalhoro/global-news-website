@@ -131,3 +131,7 @@ footer{background:var(--navy);color:#dbe7ff;margin-top:30px}
 .lang-switch button:hover,.lang-switch button.active{background:var(--red);border-color:var(--red)}
 .goog-te-banner-frame{display:none!important}
 body{top:0!important}
+
+html[dir="ltr"] body{text-align:left}
+html[dir="ltr"] .hero-overlay,html[dir="ltr"] .side-story h3,html[dir="ltr"] .card .body,html[dir="ltr"] .article,html[dir="ltr"] .page,html[dir="ltr"] .side-box,html[dir="ltr"] .live-strip div{text-align:left}
+html[dir="ltr"] .ticker-track{animation-direction:reverse}

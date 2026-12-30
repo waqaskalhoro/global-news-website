@@ -58,6 +58,13 @@
   if (langBtns.length) {
     var m = document.cookie.match(/googtrans=\/ur\/(\w+)/);
     var cur = m ? m[1] : "ur";
+    if (cur === "en") {
+      document.documentElement.setAttribute("dir", "ltr");
+      document.documentElement.setAttribute("lang", "en");
+    } else {
+      document.documentElement.setAttribute("dir", "rtl");
+      document.documentElement.setAttribute("lang", cur);
+    }
     langBtns.forEach(function (b) {
       if (b.getAttribute("data-lang") === cur) b.classList.add("active");
       b.addEventListener("click", function () {
