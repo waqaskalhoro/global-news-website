@@ -8,7 +8,13 @@ Rozana update ka tareeqa (cron ke liye):
 2. `python3 build.py` chalao — index.html, news/<slug>.html,
    category/<cat>.html aur sitemap.xml dobara ban jayenge.
 3. Badli hui files GitHub repo main par publish karo.
-Cards hamesha clickable rahenge kyunke har card news/<slug>.html se linked hai.
+Tasaveer: sirf free-license/public-domain (Wikimedia Commons) photos, credit +
+   license ke saath. news.json image mein direct upload.wikimedia.org thumbnail
+   URL rakho (Commons API imageinfo iiurlwidth=1200 ka thumburl; thumb.wikimedia.org
+   ko upload.wikimedia.org se badal do, query string hata do).
+   Special:FilePath redirect URL na use karo (broken nazar aata hai), aur local
+   binary upload par depend na karo (GitHub connector binary push nahi karta).
+   Cards hamesha clickable rahenge kyunke har card news/<slug>.html se linked hai.
 """
 import json, html, os, urllib.parse
 
@@ -28,6 +34,16 @@ HERO = next((a for a in ARTICLES if a.get("hero")), ARTICLES[0])
 OTHERS = [a for a in ARTICLES if a is not HERO]
 
 def e(s): return html.escape(str(s), quote=True)
+
+def img_src(a, prefix=""):
+    # External direct upload.wikimedia.org URL waisa hi; local path ho to
+    # depth ke mutabiq prefix ke saath.
+    img = a["image"]
+    return img if img.startswith("http") else prefix + img
+
+def og_img(a):
+    img = a["image"]
+    return img if img.startswith("http") else BASE + "/" + img
 
 def header(prefix="", active=""):
     nav = "".join(
@@ -78,7 +94,7 @@ def head(title, desc, prefix="", canonical="", og_image=""):
 def card(a, prefix=""):
     search = e(a["cat"] + " " + a["title"] + " " + a["excerpt"] + " " + " ".join(a.get("tags", [])))
     return f"""<article class="card" data-search="{search}">
-<a class="thumb" href="{prefix}news/{a['slug']}.html"><img src="{e(a['image'])}" alt="{e(a['title'])}" loading="lazy"><span class="tag">{e(a['cat'])}</span></a>
+<a class="thumb" href="{prefix}news/{a['slug']}.html"><img src="{e(img_src(a, prefix))}" alt="{e(a['title'])}" loading="lazy"><span class="tag">{e(a['cat'])}</span></a>
 <div class="body"><h3><a href="{prefix}news/{a['slug']}.html">{e(a['title'])}</a></h3>
 <p>{e(a['excerpt'])}</p>
 <div class="meta"><span>ماخذ: {e(a['source'])} — {e(a['date'])}</span>
@@ -95,10 +111,10 @@ def related(a, prefix="../"):
 
 # ---------- homepage ----------
 headlines = "\n".join(
-    f'<a class="side-story" href="news/{a["slug"]}.html"><img src="{e(a["image"])}" alt="{e(a["title"])}" loading="lazy"><span class="tag">{e(a["cat"])}</span><h3>{e(a["title"])}</h3></a>'
+    f'<a class="side-story" href="news/{a["slug"]}.html"><img src="{e(img_src(a))}" alt="{e(a["title"])}" loading="lazy"><span class="tag">{e(a["cat"])}</span><h3>{e(a["title"])}</h3></a>'
     for a in OTHERS[:4])
 most_read = "\n".join(
-    f'<li><a href="news/{a["slug"]}.html"><b>{i}</b><img src="{e(a["image"])}" alt="" loading="lazy"><span>{e(a["title"])}</span></a></li>'
+    f'<li><a href="news/{a["slug"]}.html"><b>{i}</b><img src="{e(img_src(a))}" alt="" loading="lazy"><span>{e(a["title"])}</span></a></li>'
     for i, a in enumerate(ARTICLES[:5], 1))
 sections = ""
 for slug, name in CATS[1:]:
@@ -113,12 +129,12 @@ cats_tiles = "".join(
     for s, n in CATS[1:])
 index = head("گلوبل نیوز | Global News — اردو میں تازہ خبریں",
              "گلوبل نیوز — اردو میں تازہ خبریں: پاکستان، دنیا، کھیل اور موسم کی اہم سرخیاں مستند ذرائع سے، ہر خبر کے ساتھ ماخذ درج۔",
-             canonical=BASE + "/", og_image=HERO["image"])
+             canonical=BASE + "/", og_image=og_img(HERO))
 index += header(active="taza") + ticker()
 index += f"""<main class="wrap">
 <section class="hero" id="taza">
 <article class="hero-main">
-<img src="{e(HERO['image'])}" alt="{e(HERO['title'])}">
+<img src="{e(img_src(HERO))}" alt="{e(HERO['title'])}">
 <div class="hero-overlay"><span class="tag red">تازہ خبر</span>
 <h1><a href="news/{HERO['slug']}.html">{e(HERO['title'])}</a></h1>
 <p>{e(HERO['excerpt'])}</p>
@@ -152,7 +168,7 @@ for a in ARTICLES:
     body = "\n".join(f"<p>{e(p)}</p>" for p in a["body"])
     tags = "".join(f"<span>#{e(t)}</span>" for t in a.get("tags", []))
     page = head(f"{a['title']} | گلوبل نیوز", a["excerpt"], prefix="../",
-                canonical=url, og_image=a["image"])
+                canonical=url, og_image=og_img(a))
     page += header(prefix="../", active=a["catSlug"]) + ticker("../")
     page += f"""<main class="wrap">
 <nav class="breadcrumb"><a href="../index.html">ہوم</a> ←
@@ -163,7 +179,7 @@ for a in ARTICLES:
 <p class="lead">{e(a['excerpt'])}</p>
 <div class="meta-bar"><span>✍️ گلوبل نیوز ڈیسک</span>
 <span>📅 {e(a['date'])}</span><span>📰 ماخذ: {e(a['source'])}</span></div>
-<figure><img src="{e(a['image'])}" alt="{e(a['title'])}">
+<figure><img src="{e(img_src(a, '../'))}" alt="{e(a['title'])}">
 <figcaption>{e(a['imageCredit'])} — <a href="{e(a['imagePage'])}" target="_blank" rel="noopener">اصل تصویر دیکھیں</a></figcaption></figure>
 {body}
 <p><strong>ماخذ: {e(a['source'])} — {e(a['date'])}</strong></p>
